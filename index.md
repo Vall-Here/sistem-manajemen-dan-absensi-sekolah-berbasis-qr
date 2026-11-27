@@ -2,60 +2,38 @@
 layout: default
 ---
 
-# Selamat Datang di EduConnect 🎓
+# EduConnect
 
-![Hero Image](assets/images/hero-dashboard.png)
-_(Gambar: Tampilan Dashboard Interaktif EduConnect)_
+EduConnect mencatat kehadiran siswa lewat kartu QR di gerbang. Data masuk ke dashboard sekolah dan bisa dilihat orang tua dari ponsel. Rekap harian, bulanan, dan Dapodik siap diunduh sebagai PDF atau Excel.
 
-**EduConnect** adalah solusi cerdas untuk digitalisasi absensi sekolah Anda. Tinggalkan cara lama presensi manual yang memakan waktu dan beralihlah ke ekosistem absensi berbasis _QR Code_ super cepat, terintegrasi langsung dengan Portal Orang Tua (_Progressive Web App_).
+![Dashboard EduConnect](img/dashboard.png)
 
----
+## Yang berubah setelah dipakai
 
-## 🌟 Mengapa Memilih EduConnect?
+- **Pencatatan di gerbang.** Siswa menempelkan kartu ke kamera. Nama, kelas, dan jam masuk muncul di layar dalam hitungan detik.
+- **Kabar untuk orang tua.** Portal orang tua menampilkan jam datang dan pulang anak pada hari itu, tanpa perlu menunggu surat atau telepon.
+- **Alpha tanpa input manual.** Menjelang sore, sistem menandai siswa yang tidak hadir tanpa keterangan. Hari libur dan akhir pekan dilewati.
+- **Rekap siap dibawa rapat.** Laporan harian, bulanan, dan format Dapodik bisa diunduh sebagai PDF atau Excel.
 
-✅ **Cepat & Akurat**: Cukup _scan_ kode QR di depan webcam sekolah, siswa langsung tercatat hadir secara real-time.  
-✅ **Transparan**: Orang tua dapat memantau kedatangan dan kepulangan anak detik itu juga dari ponsel mereka.  
-✅ **Serba Otomatis**: Lupakan mengabsen murid yang bolos satu per satu. Sistem akan otomatis menyematkan status "Alpha" pada akhir hari jika siswa tidak datang (lengkap dengan pengecualian untuk hari libur & akhir pekan).  
-✅ **Ekspor Fleksibel**: Sekali klik untuk mencetak rekapitulasi data absensi ke file PDF maupun Excel untuk bahan rapat evalusi sekolah.
+## Modul
 
----
+- [Absensi QR dan scanner gerbang](features/absensi-qr.html)
+- [Portal orang tua](features/portal-orang-tua.html)
+- [Auto-alpha dan kalender libur](features/auto-alpha-holidays.html)
+- [Arsip kelas](features/arsip-kelas.html)
+- [Rekap dan laporan](features/rekap-laporan.html)
+- [Smart Gate Kiosk](features/smart-gate-kiosk.html)
+- [Pengaturan, pengguna, dan telemetri](features/pengaturan-telemetri.html)
 
-## 📚 Eksplorasi Fitur Kami
+## Harga
 
-Jelajahi kehebatan sistem EduConnect pada masing-masing modul berikut:
+| Item | Keterangan |
+| :--- | :--- |
+| Paket sistem | Rp 3.000.000 |
+| Bantuan hosting dan domain awal | Rp 300.000 |
+| Total pembayaran pertama | Rp 3.300.000 |
+| Perpanjangan hosting | Dibayar terpisah |
+| Pelatihan | 3 bulan, lewat meeting |
+| Lisensi source code | Tidak termasuk |
 
-1. 📷 [**Absensi Berbasis QR Code & Scanner Otomatis**](features/absensi-qr.html)  
-   Infrastruktur presensi super cepat, 100% digital tanpa kertas.
-2. 📱 [**Portal PWA Khusus Orang Tua**](features/portal-orang-tua.html)  
-   Pantau sang buah hati cukup dengan koneksi internet dari _smartphone_.
-3. 🤖 [**Sistem Auto-Alpha & Manajemen Hari Libur**](features/auto-alpha-holidays.html)  
-   Sistem cerdas di latar belakang yang mengatur presensi tanpa perlu operator tambahan.
-4. 📂 [**Pengarsipan Kelas (Digital Archiving)**](features/arsip-kelas.html)  
-   Simpan riwayat absensi jutaan siswa dari tahun ke tahun tanpa mengotori _database_ utama.
-5. 📊 [**Rekapitulasi & Laporan Akademik**](features/rekap-laporan.html)  
-   Ubah data absensi yang rumit menjadi laporan Excel, Dapodik, dan PDF siap cetak dalam hitungan detik.
-6. [**Smart Gate Kiosk (TV Gerbang & TTS)**](features/smart-gate-kiosk.html)  
-   Tampilan TV gerbang real-time dengan sapaan suara Bahasa Indonesia, statistik langsung, dan akses PIN Kiosk.
-7. [**Pengaturan, Manajemen User & Telemetri**](features/pengaturan-telemetri.html)  
-   Pusat pengaturan 4 tab untuk profil sekolah, akun pengguna, kesehatan sistem, dan audit log aktivitas.
-
----
-
-## 💳 Pricing & Penawaran (Investasi Sekolah)
-
-Digitalisasi tak perlu mahal. Kami mendesain sistem EduConnect agar dapat diimplementasikan pada sekolah dengan skala apa pun.
-
-| Paket                       | Siap Pakai                               |
-| :-------------------------- | :--------------------------------------- |
-| **Harga 1 time purchase**   | **Rp 3.000.000**                         |
-| **Keunggulan**              | Bantuan Hosting & Domain Awal Siap Pakai |
-| **Biaya Awal Hosting**      | Include                                  |
-| **Biaya Langganan Hosting** | Terpisah                                 |
-| **Seluruh Fitur**           | ✅                                       |
-| **Pelatihan penggunaan**    | 3 Bulan (meeting)                        |
-| **Lisensi Source Code**     | ❌                                       |
-
-<br>
-
-> **Siap untuk membawa sekolah Anda ke level digital selanjutnya?**  
-> [**Hubungi ahmadnoval.muhyiddin@gmail.com!**](#)
+Untuk pertanyaan atau pemesanan, kirim email ke [ahmadnoval.muhyiddin@gmail.com](mailto:ahmadnoval.muhyiddin@gmail.com).

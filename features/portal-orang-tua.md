@@ -2,25 +2,24 @@
 layout: default
 ---
 
-# 📱 Portal PWA Khusus Orang Tua
+# Portal orang tua
 
-Di era digital, pihak sekolah membutuhkan cara agar komunikasi dengan orang tua murid menjadi jauh lebih proaktif dan transparan. EduConnect memfasilitasi hal ini lewat fitur **Portal Publik**.
+Portal orang tua adalah halaman publik yang dibuka dari browser ponsel. Tidak ada aplikasi yang perlu diunduh dari Play Store atau App Store.
 
-![Parent Portal PWA](../assets/images/parent-portal.png)
-*(Gambar: Demonstrasi antar muka aplikasi portal absen saat diakses melalui smartphone orang tua, menunjukkan status kehadiran anaknya)*
+## Cara masuk
 
-## Apa Itu Portal PWA?
+Orang tua memasukkan NIS anak dan tanggal lahir yang terdaftar di sekolah. Tidak ada kata sandi yang perlu dihafal.
 
-PWA atau *Progressive Web App* adalah terobosan inovasi web terkini yang memungkinkan sebuah website "berperilaku" dan "terlihat" layaknya sebuah aplikasi buatan *Play Store / App Store* saat dibuka melalui _browser_ di HP orang tua.
+## Yang bisa dilihat
 
-- **Tanpa Perlu Repot Download:** Orang tua cukup mengetik URL/tautan sekolah di *browser* (misal: Google Chrome).
-- **Tombol Tambahkan ke Layar Utama (*Add to Homescreen*):** Setelah situs terbuka, portal akan otomatis menawarkan diri untuk dipasang di layar utama. Cukup sekali klik, dan aplikasi EduConnect mini kini terpasang rapi di perangkat *mobile* milik orang tua.
-- **Login yang Mudah dan Aman:** Kami menghilangkan kerumitan harus menghafal banyak sandi. Orang tua dapat mengakses dasbor pribadi anak mereka semata-mata dengan melakukan otentikasi Nomor Induk Siswa (NIS) dan mencocokkan Tanggal Lahir yang terdaftar di sekolah.
+- Jam datang dan pulang anak pada hari itu, sampai ke menitnya.
+- Riwayat kehadiran: hadir, terlambat, izin, sakit, atau alpha.
+- Rekap per bulan sebagai gambaran kedisiplinan anak.
 
-## Manfaat Portal Orang Tua
+## Dipasang seperti aplikasi
 
-1. **Pemantauan Absensi Mandiri:** Orang tua bisa mengecek detail secara presisi pada jam dan menit berapa putra-putrinya melakukan cap jempol *scanner* di gerbang sekolah.
-2. **Riwayat Disiplin yang Transparan:** Menghindari siswa memanipulasi informasi kepada orang tua jika mereka telat sekolah, bolos (Alpha), atau pulang sebelum waktunya.
+Portal memakai PWA. Setelah dibuka di Chrome atau Safari, browser menawarkan "Tambahkan ke layar utama". Ikonnya muncul di homescreen dan halaman terbuka tanpa address bar. Isinya tetap diperbarui dari server, jadi tidak ada versi aplikasi yang perlu diperbarui manual.
 
 ---
-[⬅️ Kembali ke Halaman Utama](../index.html)
+
+[Kembali ke halaman utama](/)

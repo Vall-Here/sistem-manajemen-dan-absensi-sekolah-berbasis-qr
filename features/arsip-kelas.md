@@ -2,31 +2,23 @@
 layout: default
 ---
 
-# 📂 Pengarsipan Kelas (Digital Archiving)
+# Arsip kelas
 
-Menyimpan data catatan absensi dari ratusan hingga ribuan siswa setiap hari akan mengakumulasi besaran data (*bloatware*) pada server sekolah di tahun-tahun mendatang. EduConnect memperkenalkan sebuah paradigma pengelolaan basis data bernama **Sistem Arsip Kelas**.
+Data absensi bertambah setiap hari. Tanpa pengelolaan, tabel absensi dari tahun-tahun sebelumnya membuat sistem melambat dan laporan makin lama dibuka.
 
-![Menu Arsip Kelas](../assets/images/class-archive.png)
-*(Gambar: Panel menu eksekusi pembersihan kelas dan pengarsipan)*
+## Kapan arsip dipakai
 
-## Menjaga Performa Sistem Tetap Prima
+Biasanya menjelang tahun ajaran baru atau saat ada kelas yang lulus. Siswa naik kelas, alumni dilepas dari sistem, dan riwayat absensi lama tidak lagi dipakai sehari-hari.
 
-Menjelang tahun ajaran baru atau momen kelulusan, sekolah biasa dihadapkan dengan perombakan data skala besar:
-- Siswa naik kelas
-- Siswa alumni yang dilepas dari sistem
-- Riwayat absen tahun ajaran lama yang menjadi basi
+## Yang dilakukan modul arsip
 
-Dengan menggunakan modul **Arsip Kelas**, admin sekolah bisa mengeksekusi "pembersihan".
+1. Admin memilih kelas, misalnya XII IPA 1.
+2. Sistem mengumpulkan seluruh absensi kelas itu selama satu tahun: hadir, izin, sakit, dan alpha.
+3. Hasilnya diunduh sebagai satu file Excel dan disimpan di folder arsip server.
+4. Setelah file tersimpan, data operasional kelas tersebut dibersihkan dari database utama.
 
-## Bagaimana Modul ini Beroperasi?
-
-1. **Ekskavasi Data:** Admin menekan tombol pengarsipan pada kelas spesifik (Misalnya XII IPA 1).
-2. **Kompilasi Digital:** Sistem bekerja di latar belakang mengompilasi rekapitulasi lengkap semua murid di kelas tersebut dari absensi Hadir, Izin, Sakit, maupun Alpha di sepanjang tahun.
-3. **Ekspor Hard-Copy Digital:** Keseluruhan data tersebut di-_dump_ (diekskresi) menjadi satu bundel file bereksistensi **Excel (.xlsx)**. File super ringan ini lalu disimpan rapi dalam direktori penyimpanan statis internal server.
-4. **Pembersihan Bersih (Wiping):** Database operasional siswa yang berat akan dicuci hingga kembali menjadi 0 (nol). Server Anda tetap sekencang hari pertama kali membeli lisensi, meskipun sekolah telah meluluskan ratusan generasi.
-
-## Mudah Diunduh Kapanpun
-Anda membutuhkan catatan alumni dari 5 tahun yang lalu? File rekapan Excel akan selalu eksis dan berbaris rapi secara kronologis pada tabel riwayat arsip di panel Admin untuk dapat diunduh (Download) kapan saja tanpa khawatir akan hilang.
+File arsip tetap ada di tabel riwayat dan bisa diunduh kapan saja, termasuk beberapa tahun kemudian.
 
 ---
-[⬅️ Kembali ke Halaman Utama](../index.html)
+
+[Kembali ke halaman utama](/)
