@@ -24,8 +24,8 @@ Sistem EduConnect bekerja dalam 3 langkah sederhana yang revolusioner:
 
 ## Mengapa Ini Luar Biasa Bagi Sekolah Anda?
 
-- **Anti Antre Panjang:** Kapasitas pindai yang instan dapat memangkas waktu masuk kelas untuk sekolah dengan jumlah populasi ribuan siswa.
-- **Teknologi Broadcasting (Reverb):** Menggunakan sokongan _WebSockets_ Laravel Reverb yang modern, seluruh log masuk siswa akan langsung terlihat di monitor ruangan Kepala Sekolah / Admin seketika saat kartu siswa berhasil memindai gerbang—tanpa perlu me-_refresh_ halaman komputer.
+- **Anti Antre Panjang & Antrean Offline:** Kapasitas pindai yang instan dilengkapi dukungan antrean offline (*offline sync* dengan timestamp `scanned_at`) ketika koneksi internet gerbang sempat terputus.
+- **Terhubung ke Smart Gate Kiosk & Dashboard:** Menggunakan *WebSockets* Laravel Reverb, setiap scan langsung memperbarui Dashboard Admin dan layar [Smart Gate Kiosk](smart-gate-kiosk.html) secara real-time, lengkap dengan tombol **Mode Kiosk TV** di header scanner.
 
 ---
 

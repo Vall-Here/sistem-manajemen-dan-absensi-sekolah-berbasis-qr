@@ -33,7 +33,11 @@ Jelajahi kehebatan sistem EduConnect pada masing-masing modul berikut:
 4. 📂 [**Pengarsipan Kelas (Digital Archiving)**](features/arsip-kelas.html)  
    Simpan riwayat absensi jutaan siswa dari tahun ke tahun tanpa mengotori _database_ utama.
 5. 📊 [**Rekapitulasi & Laporan Akademik**](features/rekap-laporan.html)  
-   Ubah data absensi yang rumit menjadi laporan Excel/PDF siap cetak dalam hitungan detik.
+   Ubah data absensi yang rumit menjadi laporan Excel, Dapodik, dan PDF siap cetak dalam hitungan detik.
+6. [**Smart Gate Kiosk (TV Gerbang & TTS)**](features/smart-gate-kiosk.html)  
+   Tampilan TV gerbang real-time dengan sapaan suara Bahasa Indonesia, statistik langsung, dan akses PIN Kiosk.
+7. [**Pengaturan, Manajemen User & Telemetri**](features/pengaturan-telemetri.html)  
+   Pusat pengaturan 4 tab untuk profil sekolah, akun pengguna, kesehatan sistem, dan audit log aktivitas.
 
 ---
 

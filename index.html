@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -73,14 +73,35 @@
             box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
         }
 
-        .nav-links { display: flex; gap: 2rem; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
         .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; transition: color 0.3s; font-size: 1rem; }
         .nav-links a:hover { color: var(--primary); }
+        .nav-toggle {
+            display: none; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 10px;
+            border: 1px solid var(--border-color); background: white;
+            color: var(--text-main); cursor: pointer; font-size: 1.25rem;
+        }
+        .mobile-menu {
+            display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color); padding: 1rem 5%;
+            flex-direction: column; gap: 0.5rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            text-decoration: none; color: var(--text-main); font-weight: 600;
+            padding: 0.75rem 0.5rem; border-radius: 8px; display: block;
+        }
+        .mobile-menu a:hover { background: #eef2ff; color: var(--primary); }
 
         .hero {
-            padding: 11rem 5% 8rem; text-align: center;
+            padding: 9rem 5% 6rem; text-align: center;
             background: radial-gradient(circle at top right, #eef2ff 0%, #faf5ff 100%);
             position: relative; overflow: hidden;
+        }
+        .hero-actions {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 0.875rem;
         }
         
         .badge {
@@ -113,7 +134,7 @@
 
         .btn-outline {
             background: rgba(255, 255, 255, 0.8); color: var(--primary-hover);
-            border: 2px solid var(--primary-hover); box-shadow: none; margin-left: 1rem;
+            border: 2px solid var(--primary-hover); box-shadow: none;
         }
 
         .btn-outline:hover {
@@ -132,7 +153,7 @@
         section { padding: 8rem 5%; }
 
         .features-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-top: 5rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; margin-top: 3.5rem;
         }
 
         .feature-card {
@@ -193,7 +214,7 @@
         .lightbox-close { position: absolute; top: 2rem; right: 3rem; color: white; font-size: 3rem; cursor: pointer; line-height: 1; transition: color 0.3s; }
         .lightbox-close:hover { color: #ef4444; }
 
-        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-top: 5rem; align-items: stretch; justify-content: center;}
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; margin-top: 3.5rem; align-items: stretch; justify-content: center; }
         
         .pricing-card {
             background: var(--card-bg); border-radius: 24px; padding: 3.5rem 2.5rem; text-align: left;
@@ -228,37 +249,45 @@
         }
         .footer-logo { font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
         
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; } .nav-links { display: none; }
-            .pricing-card.popular { transform: none; } .pricing-card.popular:hover { transform: translateY(-5px); }
-        }
-
-        /* Video Section */
-        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 800px; margin: 0 auto; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid var(--border-color); }
-        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        .video-placeholder { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); }
-        
-        /* Docs Section */
-        .docs-container { display: flex; gap: 2rem; max-width: 1100px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid var(--border-color); overflow: hidden; min-height: 600px; text-align: left; }
-        .docs-sidebar { width: 300px; background: #f8fafc; border-right: 1px solid var(--border-color); padding: 2rem 1.5rem; flex-shrink: 0; }
-        .docs-sidebar h4 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
-        .doc-menu { list-style: none; padding: 0; margin: 0; }
-        .doc-menu li { margin-bottom: 0.5rem; }
-        .doc-menu button { width: 100%; text-align: left; padding: 0.85rem 1rem; background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.95rem; font-weight: 500; color: var(--text-main); transition: all 0.2s; }
-        .doc-menu button:hover { background: #eef2ff; color: var(--primary-hover); }
-        .doc-menu button.active { background: white; border-color: var(--primary); color: var(--primary); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        
-        .docs-content { flex-grow: 1; padding: 3rem; overflow-y: auto; max-height: 800px; display: flex; flex-direction: column; align-items: center; }
-        .docs-content h1, .docs-content h2, .docs-content h3 { color: var(--text-main); text-align: center; margin-bottom: 1rem; }
-        .docs-content p { margin-bottom: 1rem; text-align: center; color: var(--text-muted); }
-        .docs-content .mermaid { margin: 2rem 0; width: 100%; display: flex; justify-content: center; }
-        .btn-download { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: var(--primary); color: white; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3); margin-top: 2rem; }
+        .docs-content { flex-grow: 1; padding: 2.5rem; overflow-y: auto; max-height: 800px; text-align: left; }
+        .docs-content h1, .docs-content h2, .docs-content h3 { color: var(--text-main); text-align: left; margin-bottom: 1rem; margin-top: 1.5rem; }
+        .docs-content h1:first-child, .docs-content h2:first-child { margin-top: 0; }
+        .docs-content p { margin-bottom: 1rem; text-align: left; color: var(--text-muted); }
+        .docs-content ul, .docs-content ol { margin: 0 0 1.25rem 1.25rem; color: var(--text-muted); }
+        .docs-content li { margin-bottom: 0.5rem; }
+        .docs-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; border: 1px solid var(--border-color); }
+        .docs-content pre { max-width: 100%; overflow-x: auto; padding: 1rem; border-radius: 10px; background: #0f172a; color: #f8fafc; margin-bottom: 1rem; }
+        .docs-content .mermaid { margin: 2rem 0; width: 100%; display: flex; justify-content: center; overflow-x: auto; }
+        .btn-download { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: var(--primary); color: white; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3); margin-top: 1.5rem; }
         .btn-download:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4); color: white; }
-        
+
         @media (max-width: 768px) {
-            .docs-container { flex-direction: column; }
-            .docs-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
-            .docs-content { padding: 1.5rem; }
+            nav { padding: 0.875rem 4%; }
+            .nav-links { display: none; }
+            .nav-toggle { display: inline-flex; }
+            .hero { padding: 6.5rem 4% 3.5rem; }
+            .hero h1 { font-size: 2.15rem; line-height: 1.2; }
+            .hero p { font-size: 1rem; margin-bottom: 2rem; }
+            .hero-image-wrapper { margin-top: 2.5rem; padding: 0.5rem; max-width: 100%; border-radius: 16px; }
+            .hero-image { min-height: 180px; border-radius: 12px; }
+            section { padding: 4rem 4%; }
+            h2 { font-size: 1.85rem; margin-bottom: 2rem; }
+            .feature-card { padding: 1.5rem; }
+            .pricing-card { padding: 2.25rem 1.5rem; }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-5px); }
+            .price { font-size: 2.25rem; }
+            .docs-container { flex-direction: column; min-height: auto; }
+            .docs-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); padding: 1rem; }
+            .docs-sidebar h4 { margin-bottom: 0.75rem; font-size: 0.9rem; }
+            .doc-menu { display: flex; overflow-x: auto; gap: 0.5rem; padding-bottom: 0.25rem; scrollbar-width: none; }
+            .doc-menu::-webkit-scrollbar { display: none; }
+            .doc-menu li { margin-bottom: 0; flex-shrink: 0; }
+            .doc-menu button { width: auto; white-space: nowrap; padding: 0.6rem 0.9rem; font-size: 0.85rem; border: 1px solid var(--border-color); background: white; }
+            .docs-content { padding: 1.25rem; max-height: none; }
+            .lightbox { padding: 1rem; }
+            .lightbox-close { top: 0.75rem; right: 1rem; font-size: 2.25rem; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+            .footer-content { justify-content: center; text-align: center; }
         }
     </style>
 </head>
@@ -273,16 +302,28 @@
             <a href="#features">Mengapa EduConnect</a>
             <a href="#modules">Modul Sistem</a>
             <a href="#gallery">Galeri</a>
+            <a href="#panduan-sistem">Panduan & Alur</a>
             <a href="#pricing">Harga</a>
         </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+            &#9776;
+        </button>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" onclick="closeMobileMenu()">Mengapa EduConnect</a>
+        <a href="#modules" onclick="closeMobileMenu()">Modul Sistem</a>
+        <a href="#gallery" onclick="closeMobileMenu()">Galeri</a>
+        <a href="#panduan-sistem" onclick="closeMobileMenu()">Panduan & Alur</a>
+        <a href="#pricing" onclick="closeMobileMenu()">Harga</a>
+    </div>
 
     <header class="hero">
         <div class="hero-content">
             <span class="badge">🎓 Smart School Attendance Ecosystem</span>
             <h1>Digitalisasi Absensi Sekolah Cerdas</h1>
             <p>Tinggalkan cara lama presensi manual yang memakan waktu dan beralihlah ke ekosistem absensi berbasis QR Code super cepat, terintegrasi langsung dengan Portal Orang Tua (PWA).</p>
-            <div>
+            <div class="hero-actions">
                 <a href="#pricing" class="btn">Lihat Paket</a>
                 <a href="#modules" class="btn btn-outline">Eksplorasi Modul</a>
                 <a href="https://absen.novastack.my.id/" class="btn btn-outline">Demo</a>
@@ -345,6 +386,16 @@
                 <div class="feature-icon" style="background: linear-gradient(135deg, #e0f2fe, #7dd3fc);">📂</div>
                 <h3>Pengarsipan Kelas</h3>
                 <p>Simpan riwayat absensi jutaan siswa dari tahun ke tahun tanpa mengotori database utama. Export langsung ke Excel.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #dbeafe, #93c5fd);">TV</div>
+                <h3>Smart Gate Kiosk & TTS</h3>
+                <p>Tampilan TV gerbang real-time dengan spotlight siswa, live feed kedatangan, sapaan suara Bahasa Indonesia, dan akses PIN Kiosk.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #ede9fe, #c4b5fd);">SYS</div>
+                <h3>Pengaturan, User & Telemetri</h3>
+                <p>Pusat kontrol 4 tab untuk profil sekolah, manajemen akun multi-role, status kesehatan sistem, dan audit log aktivitas.</p>
             </div>
         </div>
     </section>
@@ -500,6 +551,22 @@
     </div>
 
     <script>
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const toggle = document.getElementById('navToggle');
+            if (menu) menu.classList.remove('open');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        const navToggle = document.getElementById('navToggle');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                const menu = document.getElementById('mobileMenu');
+                const isOpen = menu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+
         function openLightbox(imgSrc) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -552,16 +619,18 @@
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { primaryColor: '#eef2ff', primaryBorderColor: '#6366f1', lineColor: '#475569', fontFamily: 'Outfit' } });
         
-        const docData = {"absensi-qr.md": "---\nlayout: default\n---\n\n# EduCONNECT System\n\n## \ud83d\udcf7 Absensi Berbasis QR Code & Scanner Otomatis\n\nSelamat tinggal absensi manual pemanggil nama satu per satu! Dengan teknologi QR Code EduConnect, proses presensi menjadi jauh lebih kilat dan terukur keakuratannya.\n\n![QR Scanner Action](../assets/images/qr-scanner.png)\n_(Gambar: Tampilan antarmuka Scanner QR di gerbang sekolah ketika siswa memindai kartu)_\n\n## Bagaimana Cara Kerjanya?\n\nSistem EduConnect bekerja dalam 3 langkah sederhana yang revolusioner:\n\n1. **Setiap Siswa Memiliki Kode Unik**  \n   Ketika Admin mendaftarkan siswa ke dalam sistem, secara otomatis EduConnect akan membuatkan sebuah tiket/kartu yang memuat **QR Code** unik untuk masing-masing siswa. QR Code ini bisa dicetak di balik ID Card (kartu OSIS) siswa.\n2. **Datang, Tunjukkan, Selesai**  \n   Di pagi hari, siswa hanya perlu memposisikan ID Card mereka ke hadapan perangkat (Kamera Webcam / Scanner yang terhubung ke sistem). Dalam pecahan detik, sistem akan membaca dan memverifikasi wajah siswa atau kodenya.\n3. **Konfirmasi Real-Time & Audio**  \n   Sistem akan merespon pemindaian dengan antarmuka yang sangat jelas di layar monitor\u2014menampilkan foto siswa dan tanda ceklis hijau. Tidak hanya itu, notifikasi suara akan memvalidasi bahwa \"Siswa A berhasil Check-In\", memastikan proses absensi dilakukan secara sah tanpa rekayasa.\n\n## Mengapa Ini Luar Biasa Bagi Sekolah Anda?\n\n- **Anti Antre Panjang:** Kapasitas pindai yang instan dapat memangkas waktu masuk kelas untuk sekolah dengan jumlah populasi ribuan siswa.\n- **Teknologi Broadcasting (Reverb):** Menggunakan sokongan _WebSockets_ Laravel Reverb yang modern, seluruh log masuk siswa akan langsung terlihat di monitor ruangan Kepala Sekolah / Admin seketika saat kartu siswa berhasil memindai gerbang\u2014tanpa perlu me-_refresh_ halaman komputer.\n\n---\n\n[\u2b05\ufe0f Kembali ke Halaman Utama](../index.html)\n", "arsip-kelas.md": "---\nlayout: default\n---\n\n# \ud83d\udcc2 Pengarsipan Kelas (Digital Archiving)\n\nMenyimpan data catatan absensi dari ratusan hingga ribuan siswa setiap hari akan mengakumulasi besaran data (*bloatware*) pada server sekolah di tahun-tahun mendatang. EduConnect memperkenalkan sebuah paradigma pengelolaan basis data bernama **Sistem Arsip Kelas**.\n\n![Menu Arsip Kelas](../assets/images/class-archive.png)\n*(Gambar: Panel menu eksekusi pembersihan kelas dan pengarsipan)*\n\n## Menjaga Performa Sistem Tetap Prima\n\nMenjelang tahun ajaran baru atau momen kelulusan, sekolah biasa dihadapkan dengan perombakan data skala besar:\n- Siswa naik kelas\n- Siswa alumni yang dilepas dari sistem\n- Riwayat absen tahun ajaran lama yang menjadi basi\n\nDengan menggunakan modul **Arsip Kelas**, admin sekolah bisa mengeksekusi \"pembersihan\".\n\n## Bagaimana Modul ini Beroperasi?\n\n1. **Ekskavasi Data:** Admin menekan tombol pengarsipan pada kelas spesifik (Misalnya XII IPA 1).\n2. **Kompilasi Digital:** Sistem bekerja di latar belakang mengompilasi rekapitulasi lengkap semua murid di kelas tersebut dari absensi Hadir, Izin, Sakit, maupun Alpha di sepanjang tahun.\n3. **Ekspor Hard-Copy Digital:** Keseluruhan data tersebut di-_dump_ (diekskresi) menjadi satu bundel file bereksistensi **Excel (.xlsx)**. File super ringan ini lalu disimpan rapi dalam direktori penyimpanan statis internal server.\n4. **Pembersihan Bersih (Wiping):** Database operasional siswa yang berat akan dicuci hingga kembali menjadi 0 (nol). Server Anda tetap sekencang hari pertama kali membeli lisensi, meskipun sekolah telah meluluskan ratusan generasi.\n\n## Mudah Diunduh Kapanpun\nAnda membutuhkan catatan alumni dari 5 tahun yang lalu? File rekapan Excel akan selalu eksis dan berbaris rapi secara kronologis pada tabel riwayat arsip di panel Admin untuk dapat diunduh (Download) kapan saja tanpa khawatir akan hilang.\n\n---\n[\u2b05\ufe0f Kembali ke Halaman Utama](../index.html)\n", "auto-alpha-holidays.md": "---\nlayout: default\n---\n\n# \ud83e\udd16 Sistem Auto-Alpha & Manajemen Hari Libur\n\nMenangani catatan administratif ribuan siswa setiap harinya adalah mimpi buruk bagi operator tata usaha (TU). Di sinilah EduConnect memisahkan diri sebagai solusi cerdas.\n\n![Auto Alpha Configuration](../assets/images/auto-alpha-cron.png)\n*(Gambar: Menu Manajemen Hari Libur dan pengaturan otomatisasi di EduConnect)*\n\n## Pekerja Tak Kenal Lelah di Latar Belakang (Cron Job)\n\nBayangkan Anda memiliki asisten virtual yang bekerja otomatis di penghujung hari sekolah. EduConnect dirancang menggunakan arsitektur penjadwalan *Cron Job* dari Laravel.\n\nSetiap hari secara berulang pada waktu yang Anda tetapkan, sistem akan \"menyapu bersih\" dan memindai *database* absensi keseluruhan.\nSistem kemudian secara otomatis mencari: **Siapa saja siswa yang pada hari tersebut belum memiliki riwayat rekaman absen, belum mengajukan Surat Izin, atau belum tercatat Sakit?**\n\nSiswa yang memenuhi semua syarat \"hilang\" tersebut akan di-_stamp_ dengan status **Alpha (Tanpa Keterangan)** secara mandiri oleh aplikasi, tanpa membutuhkan klik atau persetujuan operator admin sedikitpun. Ini memastikan tingkat akurasi presensi yang tidak bisa dicurangi.\n\n## Cerdas Mengenali Hari Libur & Tanggal Merah\n\nSistem Auto-Alpha yang buta tanggal libur justru dapat menimbulkan kegaduhan (misalnya ketika murid diliburkan tetapi malah diberikan Alpha massal). Fitur **Manajemen Hari Libur** menuntaskan masalah tersebut:\n\n- **Mengenali Akhir Pekan:** Sistem secara standar bawaannya sudah menonaktifkan hukuman Alpha untuk hari Sabtu dan Minggu (Akhir pekan).\n- **Customisasi Tanggal Merah:** Apabila ada perayaan Hari Kemerdekaan, Cuti Lebaran, maupun Hari Libur Semester, Admin TU dapat mendata blok tanggal tersebut pada modul \"Hari Libur\".\n- **Otomatisasi Lanjutan:** Auto-Alpha sistem cukup cerdas mendeteksi tabel libur ini. Jika hari ini dinyatakan sebagai Libur Nasional, Cron Job secara terprogram akan mematikan mesinnya selama rentang waktu yang diatur. Siswa Anda akan terbebas dari ancaman poin pelanggaran Alpha.\n\n---\n[\u2b05\ufe0f Kembali ke Halaman Utama](../index.html)\n", "portal-orang-tua.md": "---\nlayout: default\n---\n\n# \ud83d\udcf1 Portal PWA Khusus Orang Tua\n\nDi era digital, pihak sekolah membutuhkan cara agar komunikasi dengan orang tua murid menjadi jauh lebih proaktif dan transparan. EduConnect memfasilitasi hal ini lewat fitur **Portal Publik**.\n\n![Parent Portal PWA](../assets/images/parent-portal.png)\n*(Gambar: Demonstrasi antar muka aplikasi portal absen saat diakses melalui smartphone orang tua, menunjukkan status kehadiran anaknya)*\n\n## Apa Itu Portal PWA?\n\nPWA atau *Progressive Web App* adalah terobosan inovasi web terkini yang memungkinkan sebuah website \"berperilaku\" dan \"terlihat\" layaknya sebuah aplikasi buatan *Play Store / App Store* saat dibuka melalui _browser_ di HP orang tua.\n\n- **Tanpa Perlu Repot Download:** Orang tua cukup mengetik URL/tautan sekolah di *browser* (misal: Google Chrome).\n- **Tombol Tambahkan ke Layar Utama (*Add to Homescreen*):** Setelah situs terbuka, portal akan otomatis menawarkan diri untuk dipasang di layar utama. Cukup sekali klik, dan aplikasi EduConnect mini kini terpasang rapi di perangkat *mobile* milik orang tua.\n- **Login yang Mudah dan Aman:** Kami menghilangkan kerumitan harus menghafal banyak sandi. Orang tua dapat mengakses dasbor pribadi anak mereka semata-mata dengan melakukan otentikasi Nomor Induk Siswa (NIS) dan mencocokkan Tanggal Lahir yang terdaftar di sekolah.\n\n## Manfaat Portal Orang Tua\n\n1. **Pemantauan Absensi Mandiri:** Orang tua bisa mengecek detail secara presisi pada jam dan menit berapa putra-putrinya melakukan cap jempol *scanner* di gerbang sekolah.\n2. **Riwayat Disiplin yang Transparan:** Menghindari siswa memanipulasi informasi kepada orang tua jika mereka telat sekolah, bolos (Alpha), atau pulang sebelum waktunya.\n\n---\n[\u2b05\ufe0f Kembali ke Halaman Utama](../index.html)\n", "rekap-laporan.md": "---\nlayout: default\n---\n\n# \ud83d\udcca Rekapitulasi & Laporan Akademik\n\nData mentah absensi tidak akan ada gunanya jika tidak dapat dikemas menjadi statistik yang memberikan wawasan (insight) kepada manajemen sekolah. EduConnect dilengkapi sebuah generator laporan mutakhir.\n\n![Report Generator Menu](../assets/images/report-dashboard.png)\n*(Gambar: Ilustrasi panel analitik dan dasbor utama pembuatan laporan absensi bulanan atau mingguan)*\n\n## Analitik di Ujung Jari Anda\n\nAdmin maupun Kepala Sekolah dapat menarik laporan kedisiplinan dan absensi berdasarkan rentang parameter apapun:\n- Pencarian laporan harian.\n- Laporan kedisiplinan mingguan.\n- Evaluasi bulanan dan semester.\n- Pemfilteran detail tingkat kelas atau individu murid.\n\n## Kompatibilitas Dokumen Standar Industri\n\nSekolah dan Kementerian Pendidikan seringkali mengharuskan penyerahan laporan administrasi dalam format fisik. Anda dapat mencetak rekapitulasi data dengan sekali klik ke dalam dua rupa tipe format berkas:\n\n1. **PDF (Portable Document Format)**  \n   Cocok untuk diserahkan ke Dinas Pendidikan, presentasi formal komite, maupun lampiran yang membutuhkan format tetap tanpa bisa dimodifikasi. Tersedia dalam cetak kop surat khusus identitas instansi.\n   \n2. **Microsoft Excel (.xlsx)**  \n   Cocok untuk tim guru Bimbingan Konseling (BK) jika membutuhkan kebebasan meracik formula tambahan, kalkulasi rata-rata indisipliner, maupun melakukan *filtering* khusus pada data. \n\nDengan modul Laporan Akademik EduConnect, Anda secara efektif menutup celah kebocoran birokrasi dan melipatgandakan kecepatan administrasi hingga puluhan kali lipat.\n\n---\n[\u2b05\ufe0f Kembali ke Halaman Utama](../index.html)\n"};
+        const docData = {"absensi-qr.md":{"value":"---\nlayout: default\n---\n\n# EduCONNECT System\n\n## 📷 Absensi Berbasis QR Code \u0026 Scanner Otomatis\n\nSelamat tinggal absensi manual pemanggil nama satu per satu! Dengan teknologi QR Code EduConnect, proses presensi menjadi jauh lebih kilat dan terukur keakuratannya.\n\n![QR Scanner Action](../assets/images/qr-scanner.png)\n_(Gambar: Tampilan antarmuka Scanner QR di gerbang sekolah ketika siswa memindai kartu)_\n\n## Bagaimana Cara Kerjanya?\n\nSistem EduConnect bekerja dalam 3 langkah sederhana yang revolusioner:\n\n1. **Setiap Siswa Memiliki Kode Unik**  \n   Ketika Admin mendaftarkan siswa ke dalam sistem, secara otomatis EduConnect akan membuatkan sebuah tiket/kartu yang memuat **QR Code** unik untuk masing-masing siswa. QR Code ini bisa dicetak di balik ID Card (kartu OSIS) siswa.\n2. **Datang, Tunjukkan, Selesai**  \n   Di pagi hari, siswa hanya perlu memposisikan ID Card mereka ke hadapan perangkat (Kamera Webcam / Scanner yang terhubung ke sistem). Dalam pecahan detik, sistem akan membaca dan memverifikasi wajah siswa atau kodenya.\n3. **Konfirmasi Real-Time \u0026 Audio**  \n   Sistem akan merespon pemindaian dengan antarmuka yang sangat jelas di layar monitor—menampilkan foto siswa dan tanda ceklis hijau. Tidak hanya itu, notifikasi suara akan memvalidasi bahwa \"Siswa A berhasil Check-In\", memastikan proses absensi dilakukan secara sah tanpa rekayasa.\n\n## Mengapa Ini Luar Biasa Bagi Sekolah Anda?\n\n- **Anti Antre Panjang \u0026 Antrean Offline:** Kapasitas pindai yang instan dilengkapi dukungan antrean offline (*offline sync* dengan timestamp `scanned_at`) ketika koneksi internet gerbang sempat terputus.\n- **Terhubung ke Smart Gate Kiosk \u0026 Dashboard:** Menggunakan *WebSockets* Laravel Reverb, setiap scan langsung memperbarui Dashboard Admin dan layar [Smart Gate Kiosk](smart-gate-kiosk.html) secara real-time, lengkap dengan tombol **Mode Kiosk TV** di header scanner.\n\n---\n\n[⬅️ Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\absensi-qr.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"absensi-qr.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"arsip-kelas.md":{"value":"---\nlayout: default\n---\n\n# 📂 Pengarsipan Kelas (Digital Archiving)\n\nMenyimpan data catatan absensi dari ratusan hingga ribuan siswa setiap hari akan mengakumulasi besaran data (*bloatware*) pada server sekolah di tahun-tahun mendatang. EduConnect memperkenalkan sebuah paradigma pengelolaan basis data bernama **Sistem Arsip Kelas**.\n\n![Menu Arsip Kelas](../assets/images/class-archive.png)\n*(Gambar: Panel menu eksekusi pembersihan kelas dan pengarsipan)*\n\n## Menjaga Performa Sistem Tetap Prima\n\nMenjelang tahun ajaran baru atau momen kelulusan, sekolah biasa dihadapkan dengan perombakan data skala besar:\n- Siswa naik kelas\n- Siswa alumni yang dilepas dari sistem\n- Riwayat absen tahun ajaran lama yang menjadi basi\n\nDengan menggunakan modul **Arsip Kelas**, admin sekolah bisa mengeksekusi \"pembersihan\".\n\n## Bagaimana Modul ini Beroperasi?\n\n1. **Ekskavasi Data:** Admin menekan tombol pengarsipan pada kelas spesifik (Misalnya XII IPA 1).\n2. **Kompilasi Digital:** Sistem bekerja di latar belakang mengompilasi rekapitulasi lengkap semua murid di kelas tersebut dari absensi Hadir, Izin, Sakit, maupun Alpha di sepanjang tahun.\n3. **Ekspor Hard-Copy Digital:** Keseluruhan data tersebut di-_dump_ (diekskresi) menjadi satu bundel file bereksistensi **Excel (.xlsx)**. File super ringan ini lalu disimpan rapi dalam direktori penyimpanan statis internal server.\n4. **Pembersihan Bersih (Wiping):** Database operasional siswa yang berat akan dicuci hingga kembali menjadi 0 (nol). Server Anda tetap sekencang hari pertama kali membeli lisensi, meskipun sekolah telah meluluskan ratusan generasi.\n\n## Mudah Diunduh Kapanpun\nAnda membutuhkan catatan alumni dari 5 tahun yang lalu? File rekapan Excel akan selalu eksis dan berbaris rapi secara kronologis pada tabel riwayat arsip di panel Admin untuk dapat diunduh (Download) kapan saja tanpa khawatir akan hilang.\n\n---\n[⬅️ Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\arsip-kelas.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"arsip-kelas.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"auto-alpha-holidays.md":{"value":"---\nlayout: default\n---\n\n# 🤖 Sistem Auto-Alpha \u0026 Manajemen Hari Libur\n\nMenangani catatan administratif ribuan siswa setiap harinya adalah mimpi buruk bagi operator tata usaha (TU). Di sinilah EduConnect memisahkan diri sebagai solusi cerdas.\n\n![Auto Alpha Configuration](../assets/images/auto-alpha-cron.png)\n*(Gambar: Menu Manajemen Hari Libur dan pengaturan otomatisasi di EduConnect)*\n\n## Pekerja Tak Kenal Lelah di Latar Belakang (Cron Job)\n\nBayangkan Anda memiliki asisten virtual yang bekerja otomatis di penghujung hari sekolah. EduConnect dirancang menggunakan arsitektur penjadwalan *Cron Job* dari Laravel.\n\nSetiap hari secara berulang pada waktu yang Anda tetapkan, sistem akan \"menyapu bersih\" dan memindai *database* absensi keseluruhan.\nSistem kemudian secara otomatis mencari: **Siapa saja siswa yang pada hari tersebut belum memiliki riwayat rekaman absen, belum mengajukan Surat Izin, atau belum tercatat Sakit?**\n\nSiswa yang memenuhi semua syarat \"hilang\" tersebut akan di-_stamp_ dengan status **Alpha (Tanpa Keterangan)** secara mandiri oleh aplikasi, tanpa membutuhkan klik atau persetujuan operator admin sedikitpun. Ini memastikan tingkat akurasi presensi yang tidak bisa dicurangi.\n\n## Cerdas Mengenali Hari Libur \u0026 Tanggal Merah\n\nSistem Auto-Alpha yang buta tanggal libur justru dapat menimbulkan kegaduhan (misalnya ketika murid diliburkan tetapi malah diberikan Alpha massal). Fitur **Manajemen Hari Libur** menuntaskan masalah tersebut:\n\n- **Mengenali Akhir Pekan:** Sistem secara standar bawaannya sudah menonaktifkan hukuman Alpha untuk hari Sabtu dan Minggu (Akhir pekan).\n- **Customisasi Tanggal Merah:** Apabila ada perayaan Hari Kemerdekaan, Cuti Lebaran, maupun Hari Libur Semester, Admin TU dapat mendata blok tanggal tersebut pada modul \"Hari Libur\".\n- **Otomatisasi Lanjutan:** Auto-Alpha sistem cukup cerdas mendeteksi tabel libur ini. Jika hari ini dinyatakan sebagai Libur Nasional, Cron Job secara terprogram akan mematikan mesinnya selama rentang waktu yang diatur. Siswa Anda akan terbebas dari ancaman poin pelanggaran Alpha.\n\n---\n[⬅️ Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\auto-alpha-holidays.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"auto-alpha-holidays.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"pengaturan-telemetri.md":{"value":"---\nlayout: default\n---\n\n# Pengaturan Terpadu, Manajemen Pengguna \u0026 Telemetri Sistem\n\nEduConnect menggunakan tata letak admin yang **compact dan responsif** (mendukung *stacked card table* pada layar mobile dan modal `\u003cdialog\u003e` native), termasuk halaman **Pengaturan Sistem** terpadu dengan 4 tab utama.\n\n## 4 Tab Pengaturan Sistem\n\n1. **Profil Sekolah**\n   Mengelola `school_name`, alamat sekolah, nomor telepon, nama dan NIP kepala sekolah (untuk kop laporan PDF dan surat resmi), upload logo, favicon, serta **PIN Akses Kiosk TV** (`/kiosk`).\n2. **Aturan Absensi**\n   Mengatur jam mulai masuk, batas waktu tepat waktu, toleransi keterlambatan (menit), jam mulai pulang, serta jam eksekusi otomatis status Alpha.\n3. **Pengguna \u0026 Keamanan**\n   - **Profil \u0026 Keamanan Akun Saya**: Setiap admin dapat memperbarui nama, email, telepon, dan mengganti kata sandi pribadi dengan verifikasi kata sandi saat ini.\n   - **Manajemen Akun Sistem**: Mengelola akun `super_admin`, `admin`, `staff` (operator scanner), dan `teacher` (wali kelas), lengkap dengan pemantauan `last_login_at` dan `last_login_ip`.\n4. **Telemetri \u0026 Audit Log**\n   - **Telemetri Kesehatan Sistem**: Memantau status koneksi database, versi PHP \u0026 Laravel, driver Queue/Cache/Broadcast, jumlah antrean (`pending_jobs`) dan `failed_jobs`, mode debug, serta kapasitas penyimpanan `storage/` (arsip dan backup).\n   - **Audit Log Aktivitas**: Mencatat perubahan data (`created`, `updated`, `deleted`) pada model inti melalui `spatie/laravel-activitylog`, lengkap dengan filter event, inspeksi detail perubahan JSON, dan pembersihan log lama (\u003e 30 hari).\n\n## Konsolidasi Modul Admin\n- **Kalender Akademik**: Menyatukan *Tahun Ajaran* dan *Hari Libur* dalam satu halaman bertab.\n- **Pemeliharaan Sistem**: Menyatukan *Arsip Kelas* dan *Backup \u0026 Restore Database* dalam satu halaman bertab.\n- **Laporan \u0026 Ekspor**: Menyatukan *Laporan Harian*, *Rekap Bulanan \u0026 Dapodik*, dan *Riwayat Individu* dalam satu workspace bertab.\n- **Manajemen Siswa**: Menyatukan *Daftar Siswa*, *Import Excel*, *Tambah/Edit Modal*, dan *Mutasi \u0026 Penempatan Kelas*.\n\n---\n\n[Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\pengaturan-telemetri.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"pengaturan-telemetri.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"portal-orang-tua.md":{"value":"---\nlayout: default\n---\n\n# 📱 Portal PWA Khusus Orang Tua\n\nDi era digital, pihak sekolah membutuhkan cara agar komunikasi dengan orang tua murid menjadi jauh lebih proaktif dan transparan. EduConnect memfasilitasi hal ini lewat fitur **Portal Publik**.\n\n![Parent Portal PWA](../assets/images/parent-portal.png)\n*(Gambar: Demonstrasi antar muka aplikasi portal absen saat diakses melalui smartphone orang tua, menunjukkan status kehadiran anaknya)*\n\n## Apa Itu Portal PWA?\n\nPWA atau *Progressive Web App* adalah terobosan inovasi web terkini yang memungkinkan sebuah website \"berperilaku\" dan \"terlihat\" layaknya sebuah aplikasi buatan *Play Store / App Store* saat dibuka melalui _browser_ di HP orang tua.\n\n- **Tanpa Perlu Repot Download:** Orang tua cukup mengetik URL/tautan sekolah di *browser* (misal: Google Chrome).\n- **Tombol Tambahkan ke Layar Utama (*Add to Homescreen*):** Setelah situs terbuka, portal akan otomatis menawarkan diri untuk dipasang di layar utama. Cukup sekali klik, dan aplikasi EduConnect mini kini terpasang rapi di perangkat *mobile* milik orang tua.\n- **Login yang Mudah dan Aman:** Kami menghilangkan kerumitan harus menghafal banyak sandi. Orang tua dapat mengakses dasbor pribadi anak mereka semata-mata dengan melakukan otentikasi Nomor Induk Siswa (NIS) dan mencocokkan Tanggal Lahir yang terdaftar di sekolah.\n\n## Manfaat Portal Orang Tua\n\n1. **Pemantauan Absensi Mandiri:** Orang tua bisa mengecek detail secara presisi pada jam dan menit berapa putra-putrinya melakukan cap jempol *scanner* di gerbang sekolah.\n2. **Riwayat Disiplin yang Transparan:** Menghindari siswa memanipulasi informasi kepada orang tua jika mereka telat sekolah, bolos (Alpha), atau pulang sebelum waktunya.\n\n---\n[⬅️ Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\portal-orang-tua.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"portal-orang-tua.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"rekap-laporan.md":{"value":"---\nlayout: default\n---\n\n# 📊 Rekapitulasi \u0026 Laporan Akademik\n\nData mentah absensi tidak akan ada gunanya jika tidak dapat dikemas menjadi statistik yang memberikan wawasan (insight) kepada manajemen sekolah. EduConnect dilengkapi sebuah generator laporan mutakhir.\n\n![Report Generator Menu](../assets/images/report-dashboard.png)\n*(Gambar: Ilustrasi panel analitik dan dasbor utama pembuatan laporan absensi bulanan atau mingguan)*\n\n## Analitik Terpadu dalam Satu Workspace\n\nAdmin maupun Wali Kelas dapat berpindah antar tab laporan tanpa berpindah halaman yang rumit:\n- **Laporan Harian**: Pemantauan presensi per tanggal dan kelas.\n- **Rekap Bulanan \u0026 Dapodik**: Evaluasi bulanan, persentase kehadiran, serta ekspor format **Dapodik**.\n- **Riwayat Individu**: Kalender kehadiran per siswa beserta cetak Kartu Pelajar QR.\n\n## Kompatibilitas Dokumen Standar Industri\n\nAnda dapat mencetak dan mengunduh dokumen administrasi sekolah secara instan:\n\n1. **PDF (Portable Document Format)**  \n   Laporan harian, rekap bulanan, Surat Peringatan (SP) siswa, dan Kartu Pelajar QR (satuan maupun bulk ZIP) lengkap dengan kop surat identitas sekolah.\n   \n2. **Microsoft Excel (.xlsx)**  \n   Ekspor data kehadiran harian/bulanan, daftar siswa, serta format baku **Dapodik** untuk kebutuhan sinkronisasi administrasi sekolah. \n\nDengan modul Laporan Akademik EduConnect, Anda secara efektif menutup celah kebocoran birokrasi dan melipatgandakan kecepatan administrasi hingga puluhan kali lipat.\n\n---\n[⬅️ Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\rekap-laporan.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"rekap-laporan.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1},"smart-gate-kiosk.md":{"value":"---\nlayout: default\n---\n\n# Smart Gate Kiosk (TV Gerbang \u0026 Sapaan Suara TTS)\n\n**Smart Gate Kiosk** adalah layar informasi gerbang sekolah (`/kiosk`) yang dirancang khusus untuk Smart TV atau monitor di area masuk sekolah. Layar ini menampilkan sapaan siswa secara real-time setiap kali pemindaian QR berhasil dilakukan.\n\n## Fitur Utama Smart Gate Kiosk\n\n1. **Spotlight Siswa Terbaru**\n   Menampilkan foto, nama lengkap, kelas, NIS, jam scan, dan badge status (`Hadir Tepat Waktu`, `Hadir Terlambat`, atau `Presensi Pulang`) secara besar dan kontras agar mudah terbaca dari jarak jauh.\n2. **Sapaan Suara Otomatis (Chime \u0026 TTS Bahasa Indonesia)**\n   Menggunakan Web Audio API untuk efek nada chime serta `Web Speech API` (`id-ID`) untuk membacakan nama dan status kehadiran siswa secara otomatis, dilengkapi tombol **Aktifkan / Mute Suara** di sudut layar.\n3. **Statistik Kehadiran \u0026 Live Feed Real-Time**\n   Menampilkan ringkasan jumlah Hadir, Terlambat, Izin/Sakit, persentase kehadiran hari ini, jam digital, dan daftar 10 kedatangan terbaru.\n4. **Akses Aman Berbasis PIN Kiosk**\n   Untuk dibuka di TV gerbang tanpa perlu login akun admin/guru, `/kiosk` dilindungi **PIN Kiosk** yang dapat diatur di menu **Pengaturan \u003e Profil Sekolah** (rate-limited untuk keamanan). Staf/admin yang sudah login dapat langsung beralih dari halaman `/scanner` lewat tombol **Mode Kiosk TV**.\n5. **Koneksi Hybrid (Reverb + Polling Fallback)**\n   Menerima event siaran langsung melalui Laravel Reverb (`attendance.today`) dan otomatis melakukan polling ringan (`/kiosk/poll`) setiap 5 detik sebagai cadangan agar tetap berjalan di server tanpa WebSocket daemon.\n\n---\n\n[Kembali ke Halaman Utama](../index.html)\n","PSPath":"E:\\project\\laravel\\Educonnect\\docs\\features\\smart-gate-kiosk.md","PSParentPath":"E:\\project\\laravel\\Educonnect\\docs\\features","PSChildName":"smart-gate-kiosk.md","PSDrive":{"CurrentLocation":"project\\laravel\\Educonnect","Name":"E","Provider":"Microsoft.PowerShell.Core\\FileSystem","Root":"E:\\","Description":"SAT","MaximumSize":null,"Credential":"System.Management.Automation.PSCredential","DisplayRoot":null},"PSProvider":{"ImplementingType":"Microsoft.PowerShell.Commands.FileSystemProvider","HelpFile":"System.Management.Automation.dll-Help.xml","Name":"FileSystem","PSSnapIn":"Microsoft.PowerShell.Core","ModuleName":"Microsoft.PowerShell.Core","Module":null,"Description":"","Capabilities":52,"Home":"C:\\Users\\ahmad","Drives":"C D E G"},"ReadCount":1}};
         const docMenu = document.getElementById('docMenu');
         const docContent = document.getElementById('docContent');
         
         const menuItems = [
             { file: 'absensi-qr.md', label: 'Absensi QR Code' },
+            { file: 'smart-gate-kiosk.md', label: 'Smart Gate Kiosk' },
             { file: 'portal-orang-tua.md', label: 'Portal Orang Tua' },
             { file: 'auto-alpha-holidays.md', label: 'Auto-Alpha & Libur' },
             { file: 'rekap-laporan.md', label: 'Rekap & Laporan' },
-            { file: 'arsip-kelas.md', label: 'Arsip Kelas & Data' }
+            { file: 'arsip-kelas.md', label: 'Arsip Kelas & Data' },
+            { file: 'pengaturan-telemetri.md', label: 'Pengaturan & Telemetri' }
         ];
         
         function renderDoc(fileId) {
